@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_eecc061f_fa93_4e97_85c4_a1b819d930c3_Output_Variables_appointmentId = Any
+

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="prescription-billing-test-suite.xml" />
+	<munit:test name="prescription-billing-test-suite-prescription-billingFlowTest" doc:id="ebb9533a-1c3b-4307-b126-a8ed93398e3d" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="92451118-70b3-46d5-9ee2-3d7cbb68c5a9" processor="db:select">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Database_Config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[[&#10;	{&#10;		"COUNT": 1&#10;	}&#10;]]' mediaType="application/java" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="352d4dcf-dedc-492f-90ba-d4efa7d0af5f" >
+				<munit:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  "patientId": "123",&#10;  "patientEmail": "patient@example.com",&#10;  "doctorId": "234",&#10;  "doctorEmail": "doctor@example.com",&#10;  "appointmentId": "124",&#10;  "medicines": ["Cetrizine", "Dolo 650"],&#10;  "totalMedicineCost": 450.0&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to prescription-billingFlow" doc:id="a4afc251-69c0-4dfc-92e8-ed035673e261" name="prescription-billingFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="580f2a31-63fe-42ea-afdf-17878aa61b8a" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-billing-test-suite-prescription-billingFlowTest1" doc:id="ede9806c-99f8-42a6-a0ba-db7f85240ae7" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="1288673d-40df-4f7c-96be-0bc871626a16" processor="db:select" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Database_Config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#[[&#10;	{&#10;		"COUNT": 0&#10;	}&#10;]]' mediaType="application/java" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="28f5e127-53e3-4832-9065-6d58df3296e5" >
+				<munit:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  "patientId": "123",&#10;  "patientEmail": "patient@example.com",&#10;  "doctorId": "234",&#10;  "doctorEmail": "doctor@example.com",&#10;  "appointmentId": "124",&#10;  "medicines": ["Cetrizine", "Dolo 650"],&#10;  "totalMedicineCost": 450.0&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to prescription-billingFlow" doc:id="e18edfca-0870-4dc3-8f37-0a507c8c5bc0" name="prescription-billingFlow" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="3c30ad87-c391-4762-b887-60cf538924c1" expression="#[payload]" is="#[MunitTools::notNullValue()]" />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

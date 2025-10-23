@@ -1,0 +1,23 @@
+%dw 2.0
+
+type auto_cee628ff_d0ec_4f59_91bf_9d073c8371a2_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| doctorId: String |}, 
+  version: String, 
+  localAddress: String
+|}
+

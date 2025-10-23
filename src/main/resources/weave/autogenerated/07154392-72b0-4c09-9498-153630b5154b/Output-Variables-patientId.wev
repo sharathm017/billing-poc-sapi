@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_07154392_72b0_4c09_9498_153630b5154b_Output_Variables_patientId = Any
+

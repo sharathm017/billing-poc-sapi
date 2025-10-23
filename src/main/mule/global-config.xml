@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:email="http://www.mulesoft.org/schema/mule/email"
+	xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns:db="http://www.mulesoft.org/schema/mule/db" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<db:config name="Database_Config" doc:name="Database Config" doc:id="6582868c-7daa-4387-aa66-8a06261b24cc" doc:description="Database configuration containing username and secured password">
+		<db:oracle-connection host="${db.host}" user="${db.user}" password="${secure::db.password}" serviceName="${db.service}" port="${db.port}"/>
+	</db:config>
+	<file:config name="File_Config" doc:name="File Config" doc:id="f65360a7-ac85-4608-8716-3f8bd9ff561c" doc:description="File configuration is essential for to read/write into specific files">
+		<file:connection workingDir="C:\billing-poc" />
+	</file:config>
+	<email:smtp-config name="Email_SMTP" doc:name="Email SMTP" doc:id="2bad74a4-bbba-40ea-98a9-303ddcaf6172" doc:description="Email is important for sending email from a specific sender to any mentioned receiver">
+		<email:smtp-connection host="${email.host}" port="${email.port}" user="${email.user}" password="${secure::email.password}" >
+			<email:properties >
+				<email:property key="mail.smtp.starttls.enable" value="true" />
+			</email:properties>
+		</email:smtp-connection>
+	</email:smtp-config>
+	<configuration-properties doc:name="Configuration properties" doc:id="3c6af7c3-3071-4009-b39e-c71f75756ab5" file="config\config-local.properties" doc:description="All the configurations can be accessed through this"/>
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="18f20ea0-7df2-4b34-97ee-b52e95ecafb6" file="config\config-local.properties" key="dbpassword" doc:description="Passwords are secured through a key and the key will be mentioned &#10;here">
+		<secure-properties:encrypt algorithm="Blowfish" />
+	</secure-properties:config>
+</mule>

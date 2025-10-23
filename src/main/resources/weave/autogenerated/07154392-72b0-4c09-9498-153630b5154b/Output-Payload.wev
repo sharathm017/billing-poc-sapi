@@ -1,0 +1,24 @@
+%dw 2.0
+
+type auto_07154392_72b0_4c09_9498_153630b5154b_Output_Payload = {|
+  CITY?: String, 
+  CREATEDTIMESTAMP?: Date, 
+  DOB?: Date, 
+  DOCTORID?: String, 
+  DOCTORNAME?: String, 
+  EMAILID?: String, 
+  EMERGENCYCONTACTNUMBER?: Number, 
+  GENDER?: String, 
+  MARITIALSTATUS?: String, 
+  MEDICALHISTORY?: String, 
+  message?: String, 
+  MOBILENUMBER?: Number, 
+  OCCUPATION?: String, 
+  PATIENTID?: String, 
+  PATIENTNAME?: String, 
+  STATE?: String, 
+  STATUS?: String, 
+  status?: String, 
+  ZIPCODE?: Number
+|}
+

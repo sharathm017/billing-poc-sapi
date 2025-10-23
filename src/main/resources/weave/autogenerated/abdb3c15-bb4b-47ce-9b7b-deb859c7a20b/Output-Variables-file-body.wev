@@ -1,0 +1,11 @@
+%dw 2.0
+
+type auto_abdb3c15_bb4b_47ce_9b7b_deb859c7a20b_Output_Variables_file_body = {|
+  patientId: Any, 
+  doctorId: Any, 
+  appointmentId: Any, 
+  medicines: Any, 
+  totalCost: Any, 
+  timestamp: String {"format": "yyyyMMdd_HHmmss"}
+|}
+

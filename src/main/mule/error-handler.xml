@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<error-handler name="Error_Handler" doc:id="d6fe3df7-91df-45d2-a2fa-a5b7637f75d4" >
+		<on-error-propagate type="APIKIT:BAD_REQUEST">
+			<set-variable value="400" doc:name="set 400" doc:id="41804f6c-8b31-403c-98f7-072add2e8fa9" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="f7e7342a-4d53-4920-88e7-abac15b21abb" name="error_sub_flow" />
+            
+
+</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="fe25bd85-25c1-452b-b1b1-2bbf1aeeb40b" type="APIKIT:NOT_FOUND" >
+			<set-variable value="404" doc:name="set 404" doc:id="7bc25cd4-6e15-417f-a21d-f8f27f774b01" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="bc471a60-0e29-43fe-9a80-05838e92c804" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="6734ca0e-02e1-4b0b-bc16-1e6b1d6dae9a" type="APIKIT:METHOD_NOT_ALLOWED" >
+			<set-variable value="405" doc:name="set 405" doc:id="48a26417-0ee9-4040-a297-a44af1702237" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="f3b931d7-f499-4183-8cab-b89d4805f800" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="29d209f7-c9ad-4754-8160-5fc88a19990c" type="APIKIT:NOT_ACCEPTABLE" >
+			<set-variable value="406" doc:name="set 406" doc:id="1bc8bacc-2f0a-4713-b8b9-57fb1719b3e8" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="5fb105d8-50a7-493b-99d0-6cc04b319c05" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="4674012a-c98e-46d8-b7d5-4b200551ddf8" type="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+			<set-variable value="415" doc:name="set 415" doc:id="87c6c159-5aaa-41ad-bcf3-19142d152dab" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="3163a995-8cf8-4a76-9447-4fde830338f2" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="fb23719d-072b-41ed-b8c6-5479bc2a2eb5" type="APIKIT:NOT_IMPLEMENTED" >
+			<set-variable value="500" doc:name="set 500" doc:id="0c982296-792a-4e04-b45d-bde47676b68a" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="cb95f469-e616-44da-a75b-e72ecaa702a3" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="a76c7c5c-88a0-4b80-9f85-1efb852a48d3" type="DB:CONNECTIVITY" >
+			<set-variable value="503" doc:name="set 503" doc:id="2c98bad4-17c6-4339-9c77-c58d9ce712f8" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="8ea2d73f-9435-4582-b3cc-9bb64be98664" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="7e18a0b1-9bc2-4af9-a7b8-d3370b52e7fe" type="DB:QUERY_EXECUTION" >
+			<set-variable value="500" doc:name="set 500" doc:id="cd13993e-8a94-400c-a474-2e5d2d11f8cc" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="ae1c3251-ee20-4701-b5b0-949e3f570a9b" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="0218c06d-0c2e-4d83-9e26-6508ee37502e" type="DB:RETRY_EXHAUSTED" >
+			<set-variable value="504" doc:name="set 504" doc:id="e8a13aec-daf0-4307-ba37-ce34184d2dc7" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="901c3c14-47c0-4f00-8a43-fa0cb88b5e08" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="13d9abd8-7ac9-469b-b1a2-5ac1865ba1aa" type="HTTP:BAD_REQUEST" >
+			<set-variable value="400" doc:name="set 400" doc:id="2f1a9d7e-adef-4021-be10-6a8a98d78647" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="422fabae-7a6f-4b04-8f29-e6448f173dcb" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="883cec7a-853d-4496-818f-7b9788677a5c" type="HTTP:UNAUTHORIZED" >
+			<set-variable value="401" doc:name="set 401" doc:id="3e8c596c-14f9-430a-9cb1-7848d6533688" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="698eadd2-60e4-4931-a672-480e6e73311a" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="10bb53db-1e33-420b-8bdc-9616b3caf09b" type="HTTP:NOT_FOUND" >
+			<set-variable value="404" doc:name="set 404" doc:id="bdcc34ea-cf77-4191-b5aa-73e5efe6ea98" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="9aec2da9-029d-436d-9078-ad7726ee0c2d" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="47172069-4c84-40dc-a73c-fb9da2333f59" type="HTTP:TIMEOUT" >
+			<set-variable value="408" doc:name="set 408" doc:id="81b998f8-785b-413a-8840-3f3d612dcad3" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="e2c862ba-c8f3-49ea-953f-9c0077c82084" name="error_sub_flow" />
+		</on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="e6d572c6-cd46-48da-8fd7-bc19a5207add" type="ANY">
+			<set-variable value="500" doc:name="set 500" doc:id="8abdb816-f381-4a39-9656-d0ed599a36dc" variableName="httpStatus" />
+			<flow-ref doc:name="Flow Reference" doc:id="2469fb49-1cb4-4285-867e-33ebacbe28c9" name="error_sub_flow" />
+		</on-error-propagate>
+	</error-handler>
+	<sub-flow name="error_sub_flow" doc:id="9f61072f-fdb3-4e45-84fc-85c3f75ac599" >
+		<logger level="INFO" doc:name="Logger" doc:id="7c8f693f-3929-433d-92e0-491a35d588c9" message='#["error flow started"]'/>
+		<ee:transform doc:name="Transform Message" doc:id="c49fbc55-0c4e-4368-a2b3-bf30215a1a38" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	error:{
+	"Status Code": vars.httpStatus,
+	"Error Description":error.description,
+	"Detailed Error Description":error.detailedDescription
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+
+</mule>

@@ -1,0 +1,23 @@
+%dw 2.0
+
+type auto_eecc061f_fa93_4e97_85c4_a1b819d930c3_Input_Attributes = {|
+  clientCertificate?: {|
+    publicKey?: {|  |}, 
+    "type"?: String, 
+    encoded?: Binary
+  |}, 
+  headers: {|  |}, 
+  listenerPath: String, 
+  method: String, 
+  queryParams: {|  |}, 
+  queryString: String, 
+  relativePath: String, 
+  remoteAddress: String, 
+  requestPath: String, 
+  requestUri: String, 
+  scheme: String, 
+  uriParams: {| appointmentId: String |}, 
+  version: String, 
+  localAddress: String
+|}
+

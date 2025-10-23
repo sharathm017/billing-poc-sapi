@@ -1,0 +1,13 @@
+%dw 2.0
+
+type auto_eecc061f_fa93_4e97_85c4_a1b819d930c3_Output_Payload = {
+  gender: String, 
+  doctorID: String, 
+  appointmentID: String, 
+  name: String, 
+  appointmentRequestTimeSlot: String, 
+  reasonForVisit: String, 
+  status: String, 
+  _?: Any
+}
+

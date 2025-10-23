@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<mule xmlns:db="http://www.mulesoft.org/schema/mule/db" 
+      xmlns:email="http://www.mulesoft.org/schema/mule/email" 
+      xmlns:file="http://www.mulesoft.org/schema/mule/file" 
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" 
+      xmlns="http://www.mulesoft.org/schema/mule/core" 
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" 
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd 
+                          http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd 
+                          http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd 
+                          http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd
+                          http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd"> 
+
+    <flow name="prescription-billingFlow"> 
+        <set-variable value="#[payload]" variableName="originalPayload"/>
+        
+        <db:select config-ref="Database_Config">
+            <db:sql><![CDATA[
+                SELECT COUNT(*) AS count
+                FROM APPOINTMENTDB
+                WHERE appointmentId = :appointmentId
+                  AND doctorId = :doctorId
+                  AND patientId = :patientId
+            ]]></db:sql>
+            <db:input-parameters><![CDATA[#[{
+                appointmentId: payload.appointmentId,
+                doctorId: payload.doctorId,
+                patientId: payload.patientId
+            }]]]></db:input-parameters>
+        </db:select>
+
+        <set-variable value="#[payload[0].COUNT]" doc:name="Set Variable" doc:id="1ff95322-7278-4a3b-b95a-a3ee95f6e01d" variableName="appointmentCheck"/>
+		<choice> 
+            <when expression="#[vars.appointmentCheck > 0]"> 
+                <logger level="INFO" doc:name="Start Logger" doc:id="4aaf9ad4-6f8c-438e-a8fb-3c63894ccb09" message='#["flow started"]'/>
+				<ee:transform doc:name="mapping success data to JSON">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/mapping-success-data.dwl" />
+                    </ee:message>
+                </ee:transform>
+
+                <logger level="DEBUG" doc:name="debugPayload" doc:id="891785cb-3b4b-47d4-87fb-47ea7cdc5d84" message="#[payload]" category="patient-logger-debug"/>
+				<ee:transform doc:name="CSV for success file">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/csv-success-mapping.dwl" />
+                    </ee:message>
+                </ee:transform>
+				<set-variable value="#[payload]" variableName="fileBody" doc:name="set file body"/>
+				<set-variable value="success_logs.csv" variableName="filePath" doc:name="set file path"/>
+                <logger level="DEBUG" doc:name="Logger to check input for file write" doc:id="91d04068-359c-4f14-aaab-a61fcd27c9ae" message="#[payload]"/>
+				<flow-ref name="file-write-flow" doc:name="Flow Reference to file write"/>
+
+                <logger level="DEBUG" doc:name="Logger to check status for file write" doc:id="a5a35956-7d67-4ce0-b27b-a3af4eaec2c8" message='#["file write for success case completed"]'/>
+				<ee:transform doc:name="HTML mapping fior success">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/html-success-mapping.dwl" />
+                    </ee:message>
+                </ee:transform>
+
+                <logger level="DEBUG" doc:name="Logger to check input for mail" doc:id="e6eb657e-191e-443a-b52a-816281e5010f" message="#[payload]"/>
+				<flow-ref name="mail-write-body" doc:name="Flow Reference to mail"/>
+                <logger level="DEBUG" doc:name="Logger to check status for mail" doc:id="4e572d11-d2d3-4cde-b056-b849bd19b361" message='#["mail sent for successful prescription confirmation"]'/>
+				<ee:transform doc:name="success response">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/success-response.dwl" />
+                    </ee:message>
+                </ee:transform>
+				<logger level="DEBUG" doc:name="End Logger" doc:id="4f79726f-82cf-4764-98ae-c8a81dbeb03e" message='#["flow ended"]'/>
+            </when> 
+
+            <otherwise>
+                <logger level="DEBUG" doc:name="Start Logger" doc:id="13614e88-62d0-4b08-9aaa-c4bb1837085b" message='#["flow started"]'/>
+				<ee:transform doc:name="mapping error data to JSON">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/mapping-failure-data.dwl" />
+                    </ee:message>
+                </ee:transform>
+
+                <ee:transform doc:name="CSV for error file">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/csv-failure-mapping.dwl" />
+                    </ee:message>
+                </ee:transform>
+
+                <set-variable value="#[payload]" variableName="fileBody" doc:name="set file body"/>
+				<set-variable value="failure_logs.csv" variableName="filePath" doc:name="set file path"/>
+                <logger level="DEBUG" doc:name="Logger to check input for file write" doc:id="f1260476-f693-4b07-b4b9-6b396c89a6bf" message="#[payload]"/>
+				<flow-ref name="file-write-flow" doc:name="Flow Reference to file write"/>
+				<logger level="DEBUG" doc:name="Logger to check status for file write" doc:id="771e331e-6ef5-47ed-a2ff-4b93209bcd56" message='#["file write for failure case completed"]'/>
+				<ee:transform doc:name="HTML mapping for failure">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/html-failure-mapping.dwl" />
+                    </ee:message>
+                </ee:transform>
+
+                <logger level="DEBUG" doc:name="Logger to check input for mail" doc:id="a439a09e-169b-4a4b-a2a4-a997d0bd8ed0" message='#[payload]'/>
+				<flow-ref name="mail-write-body" doc:name="Flow Reference to mail"/>
+                <logger level="DEBUG" doc:name="Logger to check status for mail" doc:id="c7bae489-a296-4cde-a903-427e4f2f320e" message='#["mail sent for failed prescription"]'/>
+				<ee:transform doc:name="failure response">
+                    <ee:message>
+						<ee:set-payload resource="dataweave/failure-response.dwl" />
+                    </ee:message>
+                </ee:transform>
+				<logger level="DEBUG" doc:name="End Logger" doc:id="b7cff7e7-319d-4ad8-ba5f-4155d8eba0ac" message='#["flow ended"]'/>
+            </otherwise>
+        </choice> 
+    </flow> 
+</mule>

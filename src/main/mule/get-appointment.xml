@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="get-appointmentFlow" doc:id="eecc061f-fa93-4e97-85c4-a1b819d930c3" >
+		<set-variable value="#[attributes.uriParams.appointmentId]" doc:name="appointmentId" doc:id="193c6b5b-eeaf-49e9-97b1-01c9101e956d" variableName="appointmentId"/>
+		<db:select doc:name="Select appointment details" doc:id="00e4cc20-4806-49db-a5cb-9076752d1bf5" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT * FROM APPOINTMENTDB WHERE appointmentID = :appointmentId
+]]></db:sql>
+			<db:input-parameters ><![CDATA[#[appointmentId:vars.appointmentId]]]></db:input-parameters>
+		</db:select>
+		<choice doc:name="Choice" doc:id="fd75f320-8c00-4d79-ac04-13c9f3219f40" >
+			<when expression="#[sizeOf(payload)&gt;0]">
+				<ee:transform doc:name="Transform Message" doc:id="db16402c-8ca8-4934-9f0e-19e1e5170bcb" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+var ts = payload[0].CREATEDTIMESTAMP
+---
+{
+    appointmentID: payload[0].APPOINTMENTID,
+    name: payload[0].NAME,
+    gender: payload[0].GENDER,
+    dob: if (ts != null) (ts as Date {format: "yyyy-MM-dd"}) else null,
+    mobileNumber: payload[0].MOBILENUMBER,
+    address: payload[0].ADDRESS,
+    emailID: payload[0].EMAILID,
+    occupation: payload[0].OCCUPATION,
+    maritialStatus: payload[0].MARITIALSTATUS,
+    emergencyContactNumber: payload[0].EMERGENCYCONTACTNUMBER,
+    status: payload[0].STATUS,
+    medicalHistory: payload[0].MEDICALHISTORY,
+    reasonForVisit: payload[0].REASONFORVISIT,
+    doctorOfficeHours: payload[0].DOCTOROFFICEHOURS,
+    appointmentRequestTimeSlot: payload[0].APPOINTMENTREQUESTTIMESLOT,
+    appointmentRequestStatus: payload[0].APPOINTMENTREQUESTSTATUS,
+    createdTimestamp: if (ts != null) (ts as DateTime {format: "yyyy-MM-dd HH:mm:ss"}) else null
+}
+]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<otherwise >
+				<ee:transform doc:name="Transform Message" doc:id="5f0fde25-336f-41bf-bed2-1944916f32cc" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+  "message": "Appointment not found",
+  "status": "Failed"
+}
+]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</otherwise>
+		</choice>
+	</flow>
+</mule>

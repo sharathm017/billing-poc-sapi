@@ -1,0 +1,16 @@
+%dw 2.0
+
+type auto_cee628ff_d0ec_4f59_91bf_9d073c8371a2_Output_Payload = {|
+  ACCEPTINGCASES?: String, 
+  CREATEDTIMESTAMP?: Date, 
+  DOCTORID?: String, 
+  DOCTORNAME?: String, 
+  EMAILID?: String, 
+  GENDER?: String, 
+  message?: String, 
+  OFFICEHOURS?: String, 
+  SPECIALISTID?: String, 
+  status?: String, 
+  SURGEON?: String
+|}
+

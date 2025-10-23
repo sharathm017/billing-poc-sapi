@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="get-doctorFlow" doc:id="c38baf8a-fc36-49aa-80de-84849b61377c" >
+		<set-variable value="#[attributes.uriParams.doctorId]" doc:name="store doctor id" doc:id="92162c9c-336e-491f-b7e7-735d8edbab44" variableName="doctorId"/>
+		<db:select doc:name="get doctor detials by id" doc:id="1eb99436-dc29-4339-aa28-8bf6b053393a" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT * FROM DoctorDB WHERE doctorID = :doctorId
+]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{
+	doctorId:vars.doctorId
+}]]]></db:input-parameters>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="b6215dfd-e86e-4c24-91d0-5c69aa34d727" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+var ts = payload[0].CREATEDTIMESTAMP
+---
+{
+    DOCTORID: payload[0].DOCTORID,
+    DOCTORNAME: payload[0].DOCTORNAME,
+    GENDER: payload[0].GENDER,
+    EMAILID: payload[0].EMAILID,
+    SPECIALISTID: payload[0].SPECIALISTID,
+    ACCEPTINGCASES: payload[0].ACCEPTINGCASES,
+    SURGEON: payload[0].SURGEON,
+    OFFICEHOURS: payload[0].OFFICEHOURS,
+    CREATEDTIMESTAMP: if (ts is Object and ts.stream?) 
+                         read(ts.stream, "application/java") as String
+                       else null
+}
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<choice doc:name="Choice" doc:id="eea03489-eb24-44ae-b694-8aa984ada165" >
+			<when expression="#[sizeOf(payload) &gt; 0]">
+				<ee:transform doc:name="display doctor details" doc:id="6c83405f-6c68-41b6-8686-308edf178e82" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload
+]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<otherwise>
+				<set-payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  message: "Doctor not found",&#10;  status: "Failed"&#10;}]' doc:name="Set Payload" doc:id="c63c134c-be2e-48cc-8419-5670348ce0cd" />
+			</otherwise>
+		</choice>
+	</flow>
+</mule>

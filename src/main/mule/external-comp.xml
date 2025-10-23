@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:email="http://www.mulesoft.org/schema/mule/email"
+      xmlns:file="http://www.mulesoft.org/schema/mule/file"
+      xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+                          http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+                          http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd">
+    
+    <sub-flow name="file-write-flow">
+        <logger level="DEBUG" doc:name=" file write subflow started" doc:id="ab654f89-9fd4-41f1-992a-e3efcc36b361" message='#["file write subflow started"]'/>
+		<file:write doc:name="Write into file" config-ref="File_Config" path="#[vars.filePath]">
+            <file:content><![CDATA[#[vars.fileBody]]]></file:content>
+        </file:write>
+		<logger level="INFO" doc:name=" file write subflow ended" doc:id="c5cf5a65-9d2d-47fe-8c25-b30b076e726f" message='#["file write subflow ended"]'/>
+    
+</sub-flow>
+
+    <sub-flow name="mail-write-body">
+		<logger level="DEBUG" doc:name="mail send subflow started" doc:id="f63f32b0-5b22-4d88-bedc-8d82d3f41db2" message='#[" file write subflow started"]'/>
+		<email:send doc:name="Send prescription email" config-ref="Email_SMTP" fromAddress="sharathmittukolu@gmail.com" subject="Prescription and Billing Confirmation">
+			<email:to-addresses>
+				<email:to-address value="sharathrakhi.123@gmail.com"/>
+			</email:to-addresses>
+			<email:body contentType='#["text/html"]'>
+			</email:body>
+		</email:send>
+		<logger level="DEBUG" doc:name=" file write subflow ended" doc:id="56abaa94-1674-4f2b-b373-a9a9b75c48d8" message='#[" file write subflow ended"]'/>
+	
+</sub-flow>
+</mule>

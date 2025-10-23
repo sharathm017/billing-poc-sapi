@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="external-comp-test-suite.xml" />
+	<munit:test name="external-comp-test-suite-file-write-flowTest" doc:id="260afff4-9345-48bf-b6b4-898afe3be846" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="50619c44-524b-461a-a8e4-3d0b648c2871" processor="file:write">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Write into file" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="File_Config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#["write successful"]' />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="97db743b-9f73-4213-9417-8eb63a037a00" >
+				<munit:payload value='#[%dw 2.0&#10;output text/csv&#10;---&#10;[&#10;  {&#10;    patientId: "123",&#10;    doctorId: "234",&#10;    appointmentId: "124",&#10;    medicines: "Cetrizine|Dolo 650",&#10;    totalCost: 950,&#10;    timestamp: "20251022_161151"&#10;  }&#10;]]' encoding="UTF-8" mediaType="application/csv" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to file-write-flow" doc:id="70455268-18c1-411b-be28-136b6a9b3a4c" name="file-write-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="e849ee79-466f-4c67-bfb5-11edce923a0a" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="external-comp-test-suite-mail-write-bodyTest" doc:id="914186a3-9637-4a78-b759-824677fabea4" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="7754384e-1044-4598-9b8c-b2c9214dbc51" processor="email:send">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Send prescription email" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="Email_SMTP" attributeName="config-ref" />
+					<munit-tools:with-attribute whereValue="sharathmittukolu@gmail.com" attributeName="fromAddress" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value='#["mail sent sucessfully"]' />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="8da622a6-e071-45ea-b805-a7c3ca33e9dd" >
+				<munit:payload value='#[%dw 2.0&#10;output text/plain&#10;---&#10;"&lt;html&gt;&#10;  &lt;body&gt;&#10;    &lt;h2&gt;Prescription Confirmation&lt;/h2&gt;&#10;    &lt;p&gt;Prescription created successfully for patient ID: 123&lt;/p&gt;&#10;    &lt;p&gt;Doctor ID: 234&lt;/p&gt;&#10;    &lt;p&gt;Appointment ID: 124&lt;/p&gt;&#10;    &lt;p&gt;Total Cost: 950&lt;/p&gt;&#10;    &lt;p&gt;Timestamp: 20251022_161151&lt;/p&gt;&#10;  &lt;/body&gt;&#10;&lt;/html&gt;"]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to mail-write-body" doc:id="0081fdf7-3a8e-4330-a0c8-bad47f7e26b0" name="mail-write-body"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="d4d0e31d-2fb0-4780-a5b2-a71ba9e4127f" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

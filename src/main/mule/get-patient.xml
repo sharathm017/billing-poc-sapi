@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="get-patientFlow" doc:id="07154392-72b0-4c09-9498-153630b5154b" >
+		<set-variable value="#[attributes.uriParams.patientId]" doc:name="patient-id" doc:id="f28e0b1b-7ca7-4023-bdf3-f598dd64ba53" variableName="patientId"/>
+		<db:select doc:name="fetch patient details by id" doc:id="1fb2b9da-a8f8-4824-a7e1-bffeb614031a" config-ref="Database_Config" transactionalAction="NOT_SUPPORTED">
+			<db:sql ><![CDATA[SELECT * FROM PatientDB WHERE patientID = :patientId
+]]></db:sql>
+			<db:input-parameters ><![CDATA[#[{
+	"patientId" : vars.patientId
+}]]]></db:input-parameters>
+		</db:select>
+		<choice doc:name="Choice" doc:id="f20d5128-0393-46a4-92d5-bbfd758d84b7" >
+			<when expression="#[sizeOf(payload) &gt; 0]">
+				<ee:transform doc:name="Transform Message" doc:id="1c5922ca-e741-42f6-bed9-dd7cb4d669aa" >
+					<ee:message >
+						<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload[0]
+]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+			</when>
+			<otherwise >
+				<set-payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  message: "Patient not found",&#10;  status: "Failed"&#10;}]' doc:name="Set Payload" doc:id="5131a4d7-14ac-439e-8a1e-52dc3eb2346c" />
+			</otherwise>
+		</choice>
+		<logger level="INFO" doc:name="Logger" doc:id="8c540261-938a-4fd8-a542-1b9ea8d509b8" message='#["Patient Lookup Completed: #[payload]"]'/>
+		<error-handler ref="Error_Handler" />
+	</flow>
+</mule>

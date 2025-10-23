@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    <http:listener-config name="prescription-sapi-httpListenerConfig">
+        <http:listener-connection host="0.0.0.0" port="8081" />
+    </http:listener-config>
+    <apikit:config name="prescription-sapi-config" api="resource::1efe99fd-5a1b-44c9-8d62-cc75069ed2c1:prescription-sapi:1.0.2:raml:zip:prescription-sapi.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+    <flow name="prescription-sapi-main" doc:id="1777343e-fa5a-482f-b18c-4b0097d083be">
+        <http:listener config-ref="prescription-sapi-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="prescription-sapi-config" />
+        <error-handler ref="Error_Handler" />
+    </flow>
+    <flow name="get:\appointment\(appointmentId):prescription-sapi-config">
+        <flow-ref doc:name="Flow Reference" doc:id="1fce5e2f-7bb1-48e6-b543-ddbc8e08c913" name="get-appointmentFlow" />
+    </flow>
+    <flow name="get:\doctor\(doctorId):prescription-sapi-config">
+        <flow-ref doc:name="Flow Reference" doc:id="b26d1ba1-3298-4280-9159-6c491702ac5a" name="get-doctorFlow" />
+    </flow>
+    <flow name="get:\patient\(patientId):prescription-sapi-config">
+        <flow-ref doc:name="Flow Reference" doc:id="2e33ead3-b221-454c-a99b-57dffff44ff5" name="get-patientFlow" />
+    </flow>
+    <flow name="post:\prescription-billing:application\json:prescription-sapi-config">
+        <flow-ref doc:name="Flow Reference to prescription billing" doc:id="a27b5bdc-313c-42b6-80fb-a60db641db09" name="prescription-billingFlow" />
+    </flow>
+</mule>

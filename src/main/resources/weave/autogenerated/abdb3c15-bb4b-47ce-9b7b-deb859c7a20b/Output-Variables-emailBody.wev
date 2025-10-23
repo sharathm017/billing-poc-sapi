@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_abdb3c15_bb4b_47ce_9b7b_deb859c7a20b_Output_Variables_emailBody = Binary
+

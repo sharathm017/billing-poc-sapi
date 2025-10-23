@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="prescription-sapi-test-suite.xml" />
+	<munit:test name="prescription-sapi-test-suite-prescription-sapi-mainTest" doc:id="b2606e29-1334-4955-9ae5-85678c60712a" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="05f293ac-4da4-4b37-9a16-d48c08e23ec2" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="1dd21a97-fa8b-453b-b716-5133e7282646" >
+				<munit:payload value='#[{&#10;  "patientId": "123",&#10;  "patientEmail": "patient@example.com",&#10;  "doctorId": "234",&#10;  "doctorEmail": "doctor@example.com",&#10;  "appointmentId": "124",&#10;  "medicines": ["Cetrizine", "Dolo 650"],&#10;  "totalMedicineCost": 450.0&#10;}]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to prescription-sapi-main" doc:id="a4f0255e-8ba8-4ee6-a9f6-28eddab0cb75" name="prescription-sapi-main"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="9ea5649b-a655-4cd2-b091-80ba6b8d8610" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-sapi-test-suite-get:\appointment\(appointmentId):prescription-sapi-configTest" doc:id="4a9a55b1-12b8-4dac-ae2d-d9ec2fedaad2" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="9a483b4b-bbf4-4868-81fd-4e069a56193a" processor="flow">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="get:\appointment\(appointmentId):prescription-sapi-config" attributeName="name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\appointment\(appointmentId):prescription-sapi-config" doc:id="83dd0242-502a-4738-8c54-fe9a222b9059" name="get:\appointment\(appointmentId):prescription-sapi-config"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="1b392ca1-0006-4930-8364-17fdb1bd0a97" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-sapi-test-suite-get:\doctor\(doctorId):prescription-sapi-configTest" doc:id="12c2dade-dc30-4f69-83c6-8c22304200ea" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="19db41d2-5b99-4206-b799-0e72abee4b45" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\doctor\(doctorId):prescription-sapi-config" doc:id="371d5cb9-63bd-4add-943e-6fa41bc001f3" name="get:\doctor\(doctorId):prescription-sapi-config"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="619397d8-bb51-4c71-b272-616197743f2a" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-sapi-test-suite-get:\patient\(patientId):prescription-sapi-configTest" doc:id="0ab73675-c91b-4fa5-9b80-1dc6adeb4cc0" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="d945ca9b-3ec9-44f5-b926-acb7a15ad887" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\patient\(patientId):prescription-sapi-config" doc:id="af8dd2a1-5a02-42de-a3ff-9e2efa64ddb3" name="get:\patient\(patientId):prescription-sapi-config"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="a6c0dd6c-2772-4f57-9e66-198053f1bfa1" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-sapi-test-suite-post:\prescription-billing:application\json:prescription-sapi-configTest" doc:id="88e1da34-b36b-403a-9efd-e6472959ded6" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="5f57de82-7191-4c5e-996e-12aee216844d" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[payload]" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="38de37d5-2c33-4ffa-9497-50a07d02dc31" >
+				<munit:payload value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;  "patientId": "123",&#10;  "patientEmail": "patient@example.com",&#10;  "doctorId": "234",&#10;  "doctorEmail": "doctor@example.com",&#10;  "appointmentId": "124",&#10;  "medicines": ["Cetrizine", "Dolo 650"],&#10;  "totalMedicineCost": 450.0&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post:\prescription-billing:application\json:prescription-sapi-config" doc:id="f7e96b1b-8d20-44d3-90eb-59ec0cebfdea" name="post:\prescription-billing:application\json:prescription-sapi-config"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="72c57575-ed91-4efe-aba7-26eee091ccf1" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest" doc:id="4193de69-a34f-4f4b-ae20-63da8f018756" description="Test" expectedErrorType="APIKIT:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="40ac46c6-99a3-40e0-8031-92d53f9ea0ae" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="511a03fe-159f-427f-8a0d-58dd2ea6d80f" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest1" doc:id="4d6e6634-ac04-4169-bcdd-78ae6efb8e3e" description="Test" expectedErrorType="APIKIT:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="7278c4b5-c1bc-401f-8fee-48824022268e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="0bb29e70-3b6d-4aa0-ac57-abc1758328e1" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest2" doc:id="53450ba9-8bf1-4cd9-9abc-4e4ac6030036" description="Test" expectedErrorType="APIKIT:METHOD_NOT_ALLOWED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="2c94e81a-546a-42b2-967e-7197ead596b1" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:METHOD_NOT_ALLOWED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="693e13db-534a-4341-bb97-59333f4859c0" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest3" doc:id="1911ca01-00b8-412d-b2a1-14a9d3a5472f" description="Test" expectedErrorType="APIKIT:NOT_ACCEPTABLE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="519a3348-87b1-4cd4-b62c-c2e0878e2ab3" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_ACCEPTABLE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="e55a76f1-325f-4465-a6ef-bfabccbc5e4e" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest4" doc:id="be0ebcdd-d0f4-4728-851a-650d253a2031" description="Test" expectedErrorType="APIKIT:UNSUPPORTED_MEDIA_TYPE" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="0cfd9da7-c586-48f2-ac17-bb16f08a14a5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:UNSUPPORTED_MEDIA_TYPE" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="85467a1a-0e8b-4959-a12e-07286e8753c2" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest5" doc:id="02c0ad7b-7c79-49c7-bf22-51eb962c3fd2" description="Test" expectedErrorType="APIKIT:NOT_IMPLEMENTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="426a7055-29b5-46df-a006-6a61bc93b962" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="APIKIT:NOT_IMPLEMENTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="5b245c5a-020e-465b-9bd2-76f63ff54a25" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest6" doc:id="8be45be5-9467-4096-aa95-6dbbb12467bc" description="Test" expectedErrorType="HTTP:BAD_REQUEST" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="bd650d08-b1a1-4d25-91b0-91890d06a98c" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:BAD_REQUEST" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="af3ed3fe-eda4-4acf-b4e2-fc464a13407a" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest7" doc:id="02901453-7965-4bb9-8511-736788537b58" description="Test" expectedErrorType="HTTP:UNAUTHORIZED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="e7363d2a-1fac-4700-a394-1ebfcc1dfe01" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:UNAUTHORIZED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="f91d8b64-6e54-4697-b009-05a2c679dfec" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest8" doc:id="ab7c24a1-666e-4fa6-8645-14e6802b8bc3" description="Test" expectedErrorType="HTTP:NOT_FOUND" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="8acdb577-036d-4cbc-9816-3a95dfd918b5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:NOT_FOUND" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="92489850-3fdf-46ba-a287-d6218373c92c" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest11" doc:id="a92ecb32-5cd7-41be-bf6e-d45dee842371" description="Test" expectedErrorType="HTTP:TIMEOUT" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="f224365e-7da5-47b3-b876-88787cd4ca77" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:TIMEOUT" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="89922e75-42eb-4698-b247-24cbb02ea7a5" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest12" doc:id="a6fce689-3697-422a-8e52-40aaadb767fb" description="Test" expectedErrorType="ANY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="353e2e29-4082-4317-adb6-4bad04069fb5" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="ANY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="8b223e95-5084-404d-8f1f-35d68774e029" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest13" doc:id="ec874b4d-f2a0-4e66-9c0d-ffd3401b7673" description="Test" expectedErrorType="DB:CONNECTIVITY" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="469e6756-fe15-4175-b10b-a68e334b262e" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="33a8b384-c3ec-4329-9327-36f17a5f5535" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest14" doc:id="26213fc5-480b-431a-ac11-15e78331e2ef" description="Test" expectedErrorType="DB:QUERY_EXECUTION" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="6671a471-2fed-4bd6-aa59-d6f1d1cdc620" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:QUERY_EXECUTION" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="a4f32c26-a8f7-48a1-978f-36a745149c1d" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="prescription-xapi-test-suite-prescription-xapi-mainTest15" doc:id="3499120c-31ac-44e5-8e13-3dc5ceee37b4" description="Test" expectedErrorType="DB:RETRY_EXHAUSTED" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="1f1ecd46-7660-465b-bf9a-28e8db33aa87" processor="apikit:router" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="prescription-sapi-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="DB:RETRY_EXHAUSTED" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to prescription-xapi-main" doc:id="413fbb7f-e4d4-438d-a4c1-f07b3de25f7d" name="prescription-sapi-main" />
+		</munit:execution>
+	</munit:test>
+
+
+</mule>
